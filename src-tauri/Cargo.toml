@@ -1,0 +1,26 @@
+[package]
+name = "webgpu-whisper"
+version = "0.1.0"
+description = "Local push-to-talk Whisper transcription with WebGPU"
+authors = ["webgpu-whisper"]
+license = ""
+repository = ""
+edition = "2021"
+
+[lib]
+name = "webgpu_whisper_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset", "tray-icon"] }
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-global-shortcut = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+futures-util = "0.3"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "stream"] }
+tokio = { version = "1", features = ["fs", "io-util"] }
+enigo = "0.3"
